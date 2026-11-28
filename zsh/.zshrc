@@ -15,7 +15,7 @@ alias ta="tmux attach"
 alias sps="sudo pacman -S"
 alias conz="nvim ~/.zshrc"
 alias sourcez="source ~/.zshrc"
-alias hyprc="nvim $HOME/.config/hypr/hyprland.conf"
+alias hyprc="nvim $HOME/.config/hypr/hyprland.lua"
 alias syu="sudo pacman -Syu"
 alias cgit='eval "$(keychain --eval sahil-dsh)"'
 alias pgit='eval "$(keychain --eval SahilDoshi03)"'
@@ -54,7 +54,11 @@ export NVM_DIR="$HOME/.config/nvm"
 # pnpm
 export PNPM_HOME="/home/sahil/.local/share/pnpm"
 case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/sahil/.local/bin:$PATH"

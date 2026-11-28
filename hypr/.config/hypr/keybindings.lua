@@ -3,11 +3,9 @@ local D = "[" .. WM .. "] "
 
 hl.bind(MainMod .. " + Return", hl.dsp.exec_cmd(Terminal))
 hl.bind(MainMod .. " + Q", hl.dsp.window.close())
-hl.bind(MainMod .. " + M",
-  hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(MainMod .. " + F", hl.dsp.exec_cmd(FileManager))
-hl.bind(MainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
--- hl.bind(MainMod .. " + D", hl.dsp.exec_cmd(Menu))
+hl.bind(MainMod .. " + W", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(MainMod .. " + V", hl.dsp.exec_cmd("caelestia clipboard"))
 hl.bind(MainMod .. " + SHIFT + J", hl.dsp.layout("togglesplit"))
 hl.bind(MainMod .. " + CONTROL + F", function()
     hl.dispatch(hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))

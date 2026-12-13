@@ -5,3 +5,4 @@ theme = Catppuccin Frappe
 scrollback-limit = 10000
 
 confirm-close-surface = false
+keybind = ctrl+backspace=text:\x17

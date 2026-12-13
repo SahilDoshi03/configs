@@ -15,20 +15,31 @@ hl.bind("SHIFT + F11", hl.dsp.window.fullscreen(), { description = D .. "toggle 
 -- caelestia keybind
 hl.bind(MainMod .. " + D", hl.dsp.exec_cmd("caelestia shell drawers toggle launcher"))
 hl.bind(MainMod .. " + N", hl.dsp.exec_cmd("caelestia shell drawers toggle sidebar"))
+hl.bind(MainMod .. " + SHIFT + L", hl.dsp.exec_cmd("caelestia shell lock lock"), {
+    description = "Lock screen via Caelestia"
+})
 
 -- Hyprshot Screenshot
 -- Color picker (Hex) >> clipboard
 hl.bind(MainMod .. "+ SHIFT + P", hl.dsp.exec_cmd("hyprpicker -an"))
 -- Screenshot a window
-hl.bind(MainMod .. "+ PRINT", hl.dsp.exec_cmd("hyprshot -m window"))
+hl.bind(MainMod .. "+ PRINT", hl.dsp.exec_cmd("hyprshot -z -m window -o /home/sahil/Pictures/Screenshots"))
 -- Screenshot a monitor
-hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output"))
+hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -z -m output -o /home/sahil/Pictures/Screenshots"))
 -- Screenshot a region
-hl.bind(MainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
+hl.bind(MainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -z -m region -o /home/sahil/Pictures/Screenshots"))
+
+-- Screen Recording Toggle for Sharpivo (MainMod + Shift + R)
+hl.bind(MainMod .. " + SHIFT + R", hl.dsp.exec_cmd("caelestia record"), {
+    description = "Toggle screen recording via Caelestia"
+})
 
 -- Open apps
 hl.bind(MainMod .. " + B", hl.dsp.exec_cmd("google-chrome-stable"), {
     description = "Launch Google Chrome"
+})
+hl.bind(MainMod .. " + C", hl.dsp.exec_cmd("snapshot"), {
+    description = "Launch Snapshot camera app"
 })
 
 -- Move focus

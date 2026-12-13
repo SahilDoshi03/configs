@@ -30,6 +30,8 @@ alias syst="systemctl status"
 alias startvenv="source venv/bin/activate"
 alias startcore="uvicorn main:app --reload --host 0.0.0.0 --port 8000"
 alias startbackend="source venv/bin/activate && uvicorn main:app --reload --host 0.0.0.0 --port 8000"
+alias agys="agy remote-control start"
+alias agye="agy remote-control stop"
 
 bindkey -s '^h' "tmux-sessionizer\n"
 

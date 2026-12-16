@@ -3,45 +3,35 @@ return {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
     config = function()
-      require("nvim-treesitter.configs").setup({
-        ensure_installed = {
-          "html",
-          "css",
-          "javascript",
-          "typescript",
-          "tsx",
-          "c",
-          "lua",
-          "vim",
-          "vimdoc",
-          "query",
-          "markdown",
-          "markdown_inline",
-          "graphql",
-          "python",
-          "go",
-          "sql"
-        },
+      local ts = require("nvim-treesitter")
+      ts.setup({})
+      ts.install({
+        "html",
+        "css",
+        "javascript",
+        "typescript",
+        "tsx",
+        "c",
+        "lua",
+        "vim",
+        "vimdoc",
+        "query",
+        "markdown",
+        "markdown_inline",
+        "graphql",
+        "python",
+        "go",
+        "sql",
+      })
 
-        sync_install = false,
-        auto_install = true,
-
-        highlight = {
-          enable = true,
-          additional_vim_regex_highlighting = false,
-        },
-
-        indent = {
-          enable = true,
-        },
-
-        fold = {
-          enable = true,
-        },
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function()
+          pcall(vim.treesitter.start)
+        end,
       })
 
       vim.opt.foldmethod = "indent"
-      vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
+      vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
       vim.opt.foldenable = true
       vim.opt.foldlevel = 99
     end,
